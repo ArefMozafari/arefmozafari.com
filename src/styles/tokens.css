@@ -21,7 +21,7 @@
   --color-gold-deep: light-dark(#8a6f3c, #e0b95c);
   --color-block: light-dark(#1a160f, #efe9dc);
   --color-block-ink: light-dark(#f5f1e8, #15120c);
-  /* On the cream block the gold is cut deeper than the link gold, so 12px kicker text still
+  /* On the cream block the gold is cut deeper than the link gold, so 12px label text still
      clears 4.5:1; test/styles/contrast.test.ts holds the line. */
   --color-block-gold: light-dark(#e0b95c, #7a6232);
   /* The one shadow under every artifact in a block: poster, phone and browser window. On a
@@ -32,13 +32,6 @@
     0 0 0 1px var(--shadow-artifact-edge), 0 16px 36px var(--shadow-artifact-shade);
   --shadow-artifact-edge: light-dark(rgba(245, 241, 232, 0.22), transparent);
   --shadow-artifact-shade: light-dark(rgba(0, 0, 0, 1), rgba(0, 0, 0, 0.35));
-  /* The kicker strip pressed into the block: a dark edge along its top, a light one along its
-     bottom. On cream the two read as an engraving; on charcoal only the light edge shows, kept
-     faint so it stays a hint. */
-  --shadow-strip:
-    inset 0 1px 2px var(--shadow-strip-top), inset 0 -1px 0 var(--shadow-strip-bottom);
-  --shadow-strip-top: light-dark(rgba(0, 0, 0, 0.9), rgba(21, 18, 12, 0.28));
-  --shadow-strip-bottom: light-dark(rgba(245, 241, 232, 0.1), rgba(255, 255, 255, 0.7));
   /* The big word raised off the block: a hard edge under the letters in the block's own
      colour, then a soft shadow that sinks the halftone, as under the artifacts. */
   --shadow-word: 0 1.5px 0 var(--shadow-word-edge), 0 8px 18px var(--shadow-word-shade);
@@ -57,7 +50,9 @@
   --halftone-size: 9px;
   --halftone-dot: 0.9px;
 
-  /* Type. --font-display is defined by Astro's fonts API. */
+  /* Type. --font-display is defined by Astro's fonts API. Reading sizes are in rem so they
+     follow the visitor's browser font size; the name and the work words stay in px, because
+     the column and the blocks are cut to them. */
   --font-mono: 'SF Mono', Menlo, Consolas, monospace;
   --text-name: 72px;
   --text-name-phone: 56px;
@@ -71,25 +66,34 @@
   --name-fa-baseline: 0.745;
   --text-word: 84px;
   --text-word-two-lines: 72px;
+  /* Between tablet and wide desktop the block is too narrow for the full word beside a
+     landscape card. */
+  --text-word-narrow: 64px;
+  --text-word-two-lines-narrow: 60px;
   --text-word-phone: clamp(32px, 10.5vw, 44px);
-  --text-lead: 32px;
-  --text-lead-phone: 24px;
-  --text-contact: 64px;
-  --text-contact-phone: 44px;
-  --text-nav: 22px;
-  --text-caption: 18px;
-  --text-body: 16px;
-  --text-small: 15px;
-  --text-note: 13px;
-  --text-label: 12px;
-  --text-kicker: 14px;
-  --text-kicker-phone: 12px;
-  --text-contact-link: 22px;
+  /* Two-line words share the block's width with a phone, so they shrink faster. */
+  --text-word-two-lines-phone: clamp(23px, calc(13vw - 18px), 38px);
+  --text-lead: 2rem;
+  --text-lead-phone: 1.5rem;
+  --text-contact: 4rem;
+  --text-contact-phone: 2.75rem;
+  --text-nav: 1.375rem;
+  /* The folded nav: bold text counts as large from 18.66px, and the gold mark needs that. */
+  --text-nav-compact: 1.1875rem;
+  --text-caption: 1.125rem;
+  --text-body: 1rem;
+  --text-small: 0.9375rem;
+  --text-note: 0.8125rem;
+  --text-label: 0.75rem;
+  --text-post-title: 1.25rem;
+  --text-post-title-phone: 1.0625rem;
+  /* The role line when a short window puts it beside the photo. */
+  --text-role-compact: 0.875rem;
+  --text-contact-link: 1.375rem;
   --tracking-name: -0.04em;
   --tracking-word: -0.05em;
   --tracking-tight: -0.02em;
   --tracking-label: 0.1em;
-  --tracking-kicker: 0.08em;
   --tracking-title: -0.01em;
   --leading-name: 0.9;
   /* The one-line work word sits flush; two lines and the contact heading open up a touch. */
@@ -100,8 +104,6 @@
   --leading-compact: 1.45;
   --leading-body: 1.5;
   --leading-post: 1.55;
-  /* Kicker strips: room between wrapped lines. */
-  --leading-kicker: 1.7;
   /* The receipts list: each 13px link is its own target, and the rows must sit at least 24px
      apart for a fingertip (WCAG 2.5.8). */
   --leading-receipts: 1.9;
@@ -127,13 +129,20 @@
   --measure-post: 640px;
   /* A work description at 15px: about 68 characters a line. */
   --measure-caption: 520px;
-  /* A posts column never drops below this; wide screens add columns instead of stretching. */
-  --post-column-min: 480px;
-  --caption-number-width: 44px;
-  --caption-number-width-phone: 30px;
+  /* The key column of a work's fact rows, wide enough for "Built with" in the label style. */
+  --fact-label-width: 6.5rem;
+  /* Fixed, so the facts start on the same line in every work whatever its links say. */
+  --receipts-width: 8.5rem;
   --underline-offset: 3px;
   --underline-offset-large: 4px;
   --underline-thickness: 2px;
+
+  /* The least height of a control a fingertip has to hit. */
+  --target-min: 44px;
+  /* What the browser keeps clear when it scrolls something into view: air above a section's
+     label, and on phones the height of the fixed bar, so a focused link never hides under it. */
+  --scroll-clearance-top: var(--space-6);
+  --scroll-clearance-bar: calc(var(--space-9) + 1.5rem + env(safe-area-inset-bottom));
 
   /* Stacking inside a work block: labels sit above the artifact. */
   --layer-artifact: 1;
@@ -150,7 +159,7 @@
   --poster-width: 300px;
   --poster-width-phone: 46%;
   --poster-width-wide: 400px;
-  --poster-width-wide-tablet: 44%;
+  --poster-width-wide-narrow: 44%;
   --poster-width-wide-phone: 46%;
   --block-height: 320px;
   --block-height-phone: 236px;
@@ -164,7 +173,12 @@
   --window-width-phone: 46%;
   --phone-width-phone: 140px;
   --phone-height-phone: 272px;
+  --post-thumb-width: 160px;
+  --post-thumb-height: 90px;
+  --post-thumb-width-phone: 88px;
   --portrait-small: 40px;
+  /* The sidebar photo on a short window, beside the role line. */
+  --portrait-compact: 88px;
   /* The least height the sidebar portrait keeps when a short viewport squeezes the column. */
   --portrait-min-height: 180px;
   /* Where the demo's start button sits up the phone screen: above the part that hangs under

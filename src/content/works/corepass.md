@@ -1,7 +1,11 @@
 ---
 name: CorePass
 order: 1
-kicker: Blockchain identity & wallet · Senior Flutter Engineer, 2022–2026
+facts:
+  what: Blockchain identity & wallet
+  role: Senior Flutter Engineer, CoDeTech
+  years: 2022–2026
+  builtWith: Flutter, fpdart, Rust, Go
 word: [CorePass]
 artifact:
   kind: poster
@@ -16,4 +20,4 @@ receipts:
     url: https://corepass.net
 ---
 
-Identity verification on-chain and a crypto wallet in one app. I owned the Flutter app for four years at CoDeTech: architecture, typed error handling with fpdart, and the Rust and Go plugins underneath.
+Identity verification on-chain and a crypto wallet in one app. I owned the Flutter app for four years: architecture, typed error handling with fpdart, and the Rust and Go plugins underneath.

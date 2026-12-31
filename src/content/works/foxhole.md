@@ -1,7 +1,11 @@
 ---
 name: Foxhole Artillery
 order: 3
-kicker: Community tool · open source, 2019
+facts:
+  what: Community tool, open source
+  role: Author, as Xeniac
+  years: '2019'
+  builtWith: Flutter
 word: [Foxhole, Artillery]
 artifact:
   kind: phone

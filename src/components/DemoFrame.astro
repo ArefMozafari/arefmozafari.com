@@ -19,7 +19,13 @@ const FALLBACK_PATH = '/demo-fallback.png';
 ---
 
 <PhoneFrame class="demo" screenStyle={`background-image: url('${FALLBACK_PATH}')`}>
-  <iframe data-src={DEMO_PATH} title="Flutter Password Validator demo" data-demo></iframe>
+  {/* Out of the tab order until it runs: an empty document would be a stop with no focus. */}
+  <iframe
+    data-src={DEMO_PATH}
+    title="Flutter Password Validator demo"
+    tabindex="-1"
+    data-demo
+  ></iframe>
   <button class="start mono" type="button" data-demo-start>
     Run the live widget
   </button>

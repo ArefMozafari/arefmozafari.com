@@ -1,7 +1,11 @@
 ---
 name: Flutter Password Validator
 order: 4
-kicker: Flutter package · open source, 2.0 in 2026
+facts:
+  what: Flutter package, open source
+  role: Author
+  years: 2.0 in 2026
+  builtWith: Dart, password_rules
 word: [Password, Validator]
 artifact:
   kind: demo

@@ -2,6 +2,7 @@
 interface DemoIframe {
   src: string;
   dataset: { src?: string };
+  removeAttribute(name: string): void;
   addEventListener(type: 'load', listener: () => void): void;
 }
 
@@ -26,12 +27,13 @@ const AUTO_START_QUERY = '(min-width: 1024px)';
 /** How close to the viewport the demo must be before it starts by itself. */
 const START_MARGIN = '200px';
 
-/** Starts a demo iframe by moving its data-src into src. */
+/** Starts a demo iframe by moving its data-src into src, and lets the keyboard reach it. */
 export function startDemo(iframe: DemoIframe): void {
   const source = iframe.dataset.src;
   if (source) {
     iframe.src = source;
     delete iframe.dataset.src;
+    iframe.removeAttribute('tabindex');
   }
 }
 

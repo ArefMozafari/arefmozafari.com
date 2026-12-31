@@ -54,7 +54,7 @@ fetched values, and deployed to Cloudflare Pages.
 - The demo phone embeds a Flutter web build of flutter_pw_validator pinned to the Flutter
   version CI uses.
 - Terminology: a homepage "block" is one work; its "receipts" are the links that verify it;
-  the "kicker" is the strip naming role and years.
+  its "facts" are the rows naming what it is, the role, the years and what it was built with.
 
 ## Brand Commitments
 

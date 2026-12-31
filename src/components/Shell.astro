@@ -6,11 +6,6 @@ import BottomBar from './BottomBar.astro';
 import MobileHeader from './MobileHeader.astro';
 import Sidebar from './Sidebar.astro';
 
-interface Props {
-  nameAsHeading?: boolean;
-}
-
-const { nameAsHeading = true } = Astro.props;
 const years = yearsSince(SITE.careerStart, new Date());
 ---
 
@@ -18,7 +13,7 @@ const years = yearsSince(SITE.careerStart, new Date());
   <MobileHeader sections={SECTIONS} />
   {/* Kept across in-page navigations, so the portrait and name never repaint between pages. */}
   <aside class="aside" transition:persist="sidebar">
-    <Sidebar years={years} sections={SECTIONS} nameAsHeading={nameAsHeading} />
+    <Sidebar years={years} sections={SECTIONS} />
   </aside>
   <main class="main">
     <slot />
@@ -67,13 +62,22 @@ const years = yearsSince(SITE.careerStart, new Date());
       top: 0;
       align-self: start;
       height: 100vh;
-      padding: var(--space-7) var(--sidebar-padding);
+      padding: var(--space-7) var(--sidebar-padding) var(--space-5);
       border-left: var(--hairline);
       border-right: var(--hairline);
     }
 
     .main {
       padding: var(--space-7) var(--main-padding) var(--space-9);
+    }
+  }
+
+  /* Too short even for the folded column: it scrolls with the page, so nothing in it is ever
+     out of reach. */
+  @media (min-width: 1024px) and (max-height: 40em) {
+    .aside {
+      position: static;
+      height: auto;
     }
   }
 </style>

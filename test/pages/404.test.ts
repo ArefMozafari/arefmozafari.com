@@ -10,6 +10,10 @@ describe('404 page', () => {
     expect(html).toContain('href="/"');
   });
 
+  it('should carry exactly one h1', async () => {
+    expect((await render(NotFoundPage)).match(/<h1\b/g)?.length).toBe(1);
+  });
+
   it('should keep itself out of the index', async () => {
     expect(await render(NotFoundPage)).toContain('<meta name="robots" content="noindex"');
   });

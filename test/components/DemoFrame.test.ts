@@ -10,6 +10,12 @@ describe('DemoFrame', () => {
     expect(html).not.toMatch(/<iframe[^>]*\ssrc=/);
   });
 
+  it('should keep the empty iframe out of the tab order', async () => {
+    const html = await render(DemoFrame, { fallbackAlt: 'The widget' });
+
+    expect(html).toMatch(/<iframe[^>]*tabindex="-1"/);
+  });
+
   it('should offer a button that starts the demo, over the fallback', async () => {
     const html = await render(DemoFrame, { fallbackAlt: 'The widget' });
 

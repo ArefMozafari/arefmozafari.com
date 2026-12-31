@@ -12,7 +12,7 @@ type Work = z.infer<ReturnType<typeof workSchema>>;
 /**
  * One homepage block: halftone image with the product name as the big word (and the
  * block's heading), one real artifact, then a caption row with the description
- * (default slot) and the receipts.
+ * (default slot), the case-file facts and the receipts.
  */
 interface Props {
   work: Work;
@@ -20,7 +20,13 @@ interface Props {
 }
 
 const { work, index } = Astro.props;
-const number = String(index + 1).padStart(2, '0');
+/** The case-file rows, in reading order. */
+const FACTS = [
+  { key: 'what', label: 'What' },
+  { key: 'role', label: 'Role' },
+  { key: 'years', label: 'Years' },
+  { key: 'builtWith', label: 'Built with' },
+] as const;
 const isDemo = work.artifact.kind === 'demo';
 const isTwoLines = work.word.length === 2;
 const image = work.artifact.image;
@@ -29,12 +35,12 @@ const isFirst = index === 0;
 const loading = isFirst ? 'eager' : 'lazy';
 const fetchpriority = isFirst ? 'high' : undefined;
 /**
- * The poster renders at 300px (narrow) or 400px (wide) on desktop and about 46% of the
- * viewport below it; the larger two serve 2x screens. Astro drops any width the source
+ * The poster renders at 300px (narrow) or 400px (wide) on a wide desktop, about 30% of the
+ * viewport beside the sidebar below 1280px, and about 46% without it; the larger two serve 2x screens. Astro drops any width the source
  * cannot fill.
  */
 const POSTER_WIDTHS = [300, 400, 600, 800];
-const POSTER_SIZES = '(min-width: 1024px) 400px, 46vw';
+const POSTER_SIZES = '(min-width: 1280px) 400px, (min-width: 1024px) 30vw, 46vw';
 const PHONE_WIDTH = 340;
 const DESKTOP_WIDTH = 840;
 
@@ -46,19 +52,14 @@ function densitiesFor(renderWidth: number): number[] {
 
 <article class="work">
   <div class="block">
-    <div class="title">
-      <p class="kicker-row">
-        <span class="kicker mono">{work.kicker}</span>
-      </p>
-      <h3 class:list={['word', { 'word--two': isTwoLines }]}>
-        {work.word.map((line, lineIndex) => (
-          <>
-            {lineIndex > 0 && <br />}
-            {line}
-          </>
-        ))}
-      </h3>
-    </div>
+    <h3 class:list={['word', { 'word--two': isTwoLines }]}>
+      {work.word.map((line, lineIndex) => (
+        <>
+          {lineIndex > 0 && <br />}
+          {line}
+        </>
+      ))}
+    </h3>
     {work.artifact.kind === 'poster' && image && (
       <PosterFrame wide={image.width > image.height}>
         <Image
@@ -99,11 +100,18 @@ function densitiesFor(renderWidth: number): number[] {
   </div>
 
   <div class="caption">
-    <span class="number">{number}</span>
     <div class="description muted">
       <slot />
       {work.hint && <b class="hint">{work.hint}</b>}
     </div>
+    <dl class="facts">
+      {FACTS.map(({ key, label }) => (
+        <div class="fact">
+          <dt class="label">{label}</dt>
+          <dd>{work.facts[key]}</dd>
+        </div>
+      ))}
+    </dl>
     <ul class="receipts mono">
       {work.receipts.map((receipt) => (
         <li>
@@ -136,17 +144,11 @@ function densitiesFor(renderWidth: number): number[] {
     color: var(--color-block-ink);
   }
 
-  /* The word and kicker keep to the left so a wide poster at the right never sits under them. */
-  .title {
+  .word {
     position: absolute;
     left: var(--space-5);
     bottom: var(--space-4);
     z-index: var(--layer-label);
-    /* Stops short of the wide poster's left edge, strip padding included. */
-    max-width: 45%;
-  }
-
-  .word {
     font-size: var(--text-word);
     font-weight: 800;
     letter-spacing: var(--tracking-word);
@@ -159,42 +161,14 @@ function densitiesFor(renderWidth: number): number[] {
     line-height: var(--leading-display);
   }
 
-  .kicker-row {
-    margin: 0 calc(var(--space-2) * -1) var(--space-3);
-    /* Room between wrapped lines so each line's strip stays its own. */
-    line-height: var(--leading-kicker);
-  }
-
-  /* A solid charcoal strip behind the small letters stops the halftone running through them.
-     Inline with cloned decoration, so the strip hugs every wrapped line instead of boxing the
-     widest one. */
-  .kicker {
-    display: inline;
-    padding: var(--space-1) var(--space-2);
-    border-radius: var(--radius-strip);
-    background: var(--color-block);
-    box-shadow: var(--shadow-strip);
-    -webkit-box-decoration-break: clone;
-    box-decoration-break: clone;
-    font-size: var(--text-kicker);
-    font-weight: 400;
-    letter-spacing: var(--tracking-kicker);
-    text-transform: uppercase;
-    color: var(--color-block-gold);
-  }
-
   .caption {
     display: grid;
-    grid-template-columns: var(--caption-number-width) 1fr auto;
-    gap: var(--space-4);
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) var(--receipts-width);
+    gap: var(--space-4) var(--space-6);
     align-items: baseline;
     padding: var(--space-4) 0;
     border-bottom: var(--rule-strong);
     font-size: var(--text-caption);
-  }
-
-  .number {
-    font-weight: 800;
   }
 
   .description {
@@ -205,6 +179,22 @@ function densitiesFor(renderWidth: number): number[] {
 
   .description :global(p) {
     display: inline;
+  }
+
+  .facts {
+    margin: 0;
+    font-size: var(--text-small);
+    line-height: var(--leading-body);
+  }
+
+  .fact {
+    display: grid;
+    grid-template-columns: var(--fact-label-width) 1fr;
+    align-items: baseline;
+  }
+
+  .fact dd {
+    margin: 0;
   }
 
   .hint {
@@ -221,35 +211,50 @@ function densitiesFor(renderWidth: number): number[] {
     text-align: right;
   }
 
+  @media (min-width: 768px) and (max-width: 1279px) {
+    .word {
+      font-size: var(--text-word-narrow);
+    }
+
+    .word--two {
+      font-size: var(--text-word-two-lines-narrow);
+    }
+
+    /* The facts drop under the description; the receipts keep the right edge. */
+    .caption {
+      grid-template-columns: 1fr auto;
+    }
+
+    .facts {
+      grid-area: 2 / 1;
+    }
+
+    .receipts {
+      grid-area: 1 / 2;
+    }
+  }
+
   @media (max-width: 767px) {
     .block {
       height: var(--block-height-phone);
     }
 
-    /* The artifact takes the right 46% of the block; the title stops short of it, strip
-       padding included. */
-    .title {
-      max-width: 38%;
-    }
-
-    .word,
-    .word--two {
+    .word {
       font-size: var(--text-word-phone);
     }
 
-    /* The half-width column wraps the kicker to several lines; a smaller size keeps it short
-       of the artifact above it. */
-    .kicker {
-      font-size: var(--text-kicker-phone);
+    .word--two {
+      font-size: var(--text-word-two-lines-phone);
     }
 
     .caption {
-      grid-template-columns: var(--caption-number-width-phone) 1fr;
-      font-size: var(--text-body);
+      grid-template-columns: 1fr;
     }
 
     .receipts {
-      grid-column: 2;
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: var(--space-5);
       text-align: left;
     }
   }

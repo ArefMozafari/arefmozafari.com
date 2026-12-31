@@ -7,7 +7,12 @@ import { render } from '../helpers/render';
 const corepass = {
   name: 'CorePass',
   order: 1,
-  kicker: 'Blockchain identity & wallet',
+  facts: {
+    what: 'Blockchain identity & wallet',
+    role: 'Senior Flutter Engineer',
+    years: '2022–2026',
+    builtWith: 'Flutter, Rust',
+  },
   word: ['CorePass'],
   artifact: { kind: 'poster', image: corepassImage, alt: 'The store card of the identity app' },
   receipts: [
@@ -37,11 +42,19 @@ describe('WorkBlock', () => {
     expect(html).not.toMatch(/<a[^>]*>\s*CorePass\s*<\/a>/);
   });
 
-  it('should keep the kicker out of the heading text', async () => {
+  it('should put nothing but the name in the block heading', async () => {
     const html = await render(WorkBlock, { work: corepass, index: 0 }, { default: 'desc' });
 
     expect(html).toMatch(/<h3[^>]*>\s*CorePass\s*<\/h3>/);
-    expect(html).toContain('Blockchain identity &amp; wallet');
+  });
+
+  it('should list the facts in reading order, each with its label', async () => {
+    const html = await render(WorkBlock, { work: corepass, index: 0 }, { default: 'desc' });
+    const text = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+
+    expect(text).toContain(
+      'What Blockchain identity &amp; wallet Role Senior Flutter Engineer Years 2022–2026 Built with Flutter, Rust',
+    );
   });
 
   it('should load only the first block eagerly, with priority', async () => {
@@ -65,7 +78,9 @@ describe('WorkBlock', () => {
 
     expect(html).toMatch(/<img[^>]*srcset="[^"]*\s300w[^"]*\s600w/);
     expect(html).not.toMatch(/\s800w/);
-    expect(html).toMatch(/<img[^>]*sizes="\(min-width: 1024px\) 400px, 46vw"/);
+    expect(html).toMatch(
+      /<img[^>]*sizes="\(min-width: 1280px\) 400px, \(min-width: 1024px\) 30vw, 46vw"/,
+    );
   });
 
   it('should render a poster artifact as a plain image, with no phone chrome', async () => {
@@ -82,12 +97,6 @@ describe('WorkBlock', () => {
     expect(html).toContain('alt="The store card of the identity app"');
   });
 
-  it('should zero-pad the index', async () => {
-    const html = await render(WorkBlock, { work: corepass, index: 0 }, { default: 'desc' });
-
-    expect(html).toContain('>01<');
-  });
-
   it('should render the hint in bold when the work has one', async () => {
     const demo = {
       ...corepass,
@@ -102,6 +111,5 @@ describe('WorkBlock', () => {
     expect(html).toMatch(
       /<b[^>]*>Try it: the phone runs the real widget, compiled for the web\.<\/b>/,
     );
-    expect(html).toContain('>03<');
   });
 });

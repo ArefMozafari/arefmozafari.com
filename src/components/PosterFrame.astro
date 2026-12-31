@@ -40,11 +40,11 @@ const { wide = false } = Astro.props;
     height: auto;
   }
 
-  /* Without the sidebar the block is narrower, so a fixed-width card would reach under the
+  /* Up to here the block is too narrow for a fixed-width card, which would reach under the
      title; the card takes a share of the block instead. */
-  @media (max-width: 1023px) {
+  @media (max-width: 1279px) {
     .poster--wide {
-      width: var(--poster-width-wide-tablet);
+      width: var(--poster-width-wide-narrow);
     }
   }
 
@@ -55,7 +55,7 @@ const { wide = false } = Astro.props;
       width: var(--poster-width-phone);
     }
 
-    /* On a phone the block is short, so a centred card would sit under the kicker. */
+    /* On a phone the block is short, so a centred card would meet the word below it. */
     .poster--wide {
       top: var(--space-4);
       width: var(--poster-width-wide-phone);
