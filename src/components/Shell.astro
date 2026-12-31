@@ -6,11 +6,6 @@ import BottomBar from './BottomBar.astro';
 import MobileHeader from './MobileHeader.astro';
 import Sidebar from './Sidebar.astro';
 
-interface Props {
-  nameAsHeading?: boolean;
-}
-
-const { nameAsHeading = true } = Astro.props;
 const years = yearsSince(SITE.careerStart, new Date());
 ---
 
@@ -18,7 +13,7 @@ const years = yearsSince(SITE.careerStart, new Date());
   <MobileHeader sections={SECTIONS} />
   {/* Kept across in-page navigations, so the portrait and name never repaint between pages. */}
   <aside class="aside" transition:persist="sidebar">
-    <Sidebar years={years} sections={SECTIONS} nameAsHeading={nameAsHeading} />
+    <Sidebar years={years} sections={SECTIONS} />
   </aside>
   <main class="main">
     <slot />

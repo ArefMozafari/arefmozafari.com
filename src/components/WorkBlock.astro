@@ -29,12 +29,12 @@ const isFirst = index === 0;
 const loading = isFirst ? 'eager' : 'lazy';
 const fetchpriority = isFirst ? 'high' : undefined;
 /**
- * The poster renders at 300px (narrow) or 400px (wide) on desktop and about 46% of the
- * viewport below it; the larger two serve 2x screens. Astro drops any width the source
+ * The poster renders at 300px (narrow) or 400px (wide) on a wide desktop, about 30% of the
+ * viewport beside the sidebar below 1280px, and about 46% without it; the larger two serve 2x screens. Astro drops any width the source
  * cannot fill.
  */
 const POSTER_WIDTHS = [300, 400, 600, 800];
-const POSTER_SIZES = '(min-width: 1024px) 400px, 46vw';
+const POSTER_SIZES = '(min-width: 1280px) 400px, (min-width: 1024px) 30vw, 46vw';
 const PHONE_WIDTH = 340;
 const DESKTOP_WIDTH = 840;
 
@@ -221,6 +221,16 @@ function densitiesFor(renderWidth: number): number[] {
     text-align: right;
   }
 
+  @media (min-width: 768px) and (max-width: 1279px) {
+    .word {
+      font-size: var(--text-word-narrow);
+    }
+
+    .word--two {
+      font-size: var(--text-word-two-lines-narrow);
+    }
+  }
+
   @media (max-width: 767px) {
     .block {
       height: var(--block-height-phone);
@@ -232,9 +242,12 @@ function densitiesFor(renderWidth: number): number[] {
       max-width: 38%;
     }
 
-    .word,
-    .word--two {
+    .word {
       font-size: var(--text-word-phone);
+    }
+
+    .word--two {
+      font-size: var(--text-word-two-lines-phone);
     }
 
     /* The half-width column wraps the kicker to several lines; a smaller size keeps it short

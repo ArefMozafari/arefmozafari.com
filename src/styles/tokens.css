@@ -57,7 +57,9 @@
   --halftone-size: 9px;
   --halftone-dot: 0.9px;
 
-  /* Type. --font-display is defined by Astro's fonts API. */
+  /* Type. --font-display is defined by Astro's fonts API. Reading sizes are in rem so they
+     follow the visitor's browser font size; the name and the work words stay in px, because
+     the column and the blocks are cut to them. */
   --font-mono: 'SF Mono', Menlo, Consolas, monospace;
   --text-name: 72px;
   --text-name-phone: 56px;
@@ -71,20 +73,26 @@
   --name-fa-baseline: 0.745;
   --text-word: 84px;
   --text-word-two-lines: 72px;
+  /* Between tablet and wide desktop the block is too narrow for the full word beside a
+     landscape card. */
+  --text-word-narrow: 64px;
+  --text-word-two-lines-narrow: 60px;
   --text-word-phone: clamp(32px, 10.5vw, 44px);
-  --text-lead: 32px;
-  --text-lead-phone: 24px;
-  --text-contact: 64px;
-  --text-contact-phone: 44px;
-  --text-nav: 22px;
-  --text-caption: 18px;
-  --text-body: 16px;
-  --text-small: 15px;
-  --text-note: 13px;
-  --text-label: 12px;
-  --text-kicker: 14px;
-  --text-kicker-phone: 12px;
-  --text-contact-link: 22px;
+  /* Two-line words share the block's width with a phone, so they shrink faster. */
+  --text-word-two-lines-phone: clamp(23px, calc(13vw - 18px), 38px);
+  --text-lead: 2rem;
+  --text-lead-phone: 1.5rem;
+  --text-contact: 4rem;
+  --text-contact-phone: 2.75rem;
+  --text-nav: 1.375rem;
+  --text-caption: 1.125rem;
+  --text-body: 1rem;
+  --text-small: 0.9375rem;
+  --text-note: 0.8125rem;
+  --text-label: 0.75rem;
+  --text-kicker: 0.875rem;
+  --text-kicker-phone: 0.75rem;
+  --text-contact-link: 1.375rem;
   --tracking-name: -0.04em;
   --tracking-word: -0.05em;
   --tracking-tight: -0.02em;
@@ -135,6 +143,13 @@
   --underline-offset-large: 4px;
   --underline-thickness: 2px;
 
+  /* The least height of a control a fingertip has to hit. */
+  --target-min: 44px;
+  /* What the browser keeps clear when it scrolls something into view: air above a section's
+     label, and on phones the height of the fixed bar, so a focused link never hides under it. */
+  --scroll-clearance-top: var(--space-6);
+  --scroll-clearance-bar: calc(var(--space-9) + 1.5rem + env(safe-area-inset-bottom));
+
   /* Stacking inside a work block: labels sit above the artifact. */
   --layer-artifact: 1;
   --layer-label: 2;
@@ -150,7 +165,7 @@
   --poster-width: 300px;
   --poster-width-phone: 46%;
   --poster-width-wide: 400px;
-  --poster-width-wide-tablet: 44%;
+  --poster-width-wide-narrow: 44%;
   --poster-width-wide-phone: 46%;
   --block-height: 320px;
   --block-height-phone: 236px;

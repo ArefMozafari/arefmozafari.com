@@ -65,7 +65,9 @@ describe('WorkBlock', () => {
 
     expect(html).toMatch(/<img[^>]*srcset="[^"]*\s300w[^"]*\s600w/);
     expect(html).not.toMatch(/\s800w/);
-    expect(html).toMatch(/<img[^>]*sizes="\(min-width: 1024px\) 400px, 46vw"/);
+    expect(html).toMatch(
+      /<img[^>]*sizes="\(min-width: 1280px\) 400px, \(min-width: 1024px\) 30vw, 46vw"/,
+    );
   });
 
   it('should render a poster artifact as a plain image, with no phone chrome', async () => {

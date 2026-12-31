@@ -44,10 +44,10 @@ describe('Sidebar', () => {
     expect(text).toContain('GitHub · LinkedIn · Résumé');
   });
 
-  it('should render the name as the only h1', async () => {
+  it('should render the name as text, since the kept sidebar cannot own a page heading', async () => {
     const html = await render(Sidebar, { years: 8, sections });
 
-    expect(html.match(/<h1\b/g)?.length).toBe(1);
-    expect(html).toMatch(/<h1[^>]*>\s*Aref\s*<br[^>]*>\s*Mozafari/);
+    expect(html).not.toMatch(/<h1\b/);
+    expect(html).toMatch(/<p[^>]*>\s*Aref\s*<br[^>]*>\s*Mozafari/);
   });
 });

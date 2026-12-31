@@ -4,8 +4,13 @@ import { LOADING_LABEL, startDemo, startFromButton } from '../../src/scripts/dem
 /** The attributes the start path touches, on a plain object so no DOM is needed. */
 function fakeIframe(dataSource: string | undefined) {
   const listeners: Array<() => void> = [];
+  const removed: string[] = [];
   return {
     src: '',
+    removed,
+    removeAttribute(name: string) {
+      removed.push(name);
+    },
     dataset: { src: dataSource } as { src?: string },
     addEventListener(_type: 'load', listener: () => void) {
       listeners.push(listener);
@@ -39,6 +44,14 @@ describe('startDemo', () => {
 
     expect(iframe.src).toBe('/demo/index.html');
     expect(iframe.dataset.src).toBeUndefined();
+  });
+
+  it('should let the keyboard reach the demo once it runs', () => {
+    const iframe = fakeIframe('/demo/index.html');
+
+    startDemo(iframe);
+
+    expect(iframe.removed).toEqual(['tabindex']);
   });
 
   it('should leave an iframe that already started alone', () => {

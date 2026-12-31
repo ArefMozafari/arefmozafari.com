@@ -9,6 +9,13 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: auto;
+  scroll-padding-top: var(--scroll-clearance-top);
+}
+
+@media (max-width: 767px) {
+  html {
+    scroll-padding-bottom: var(--scroll-clearance-bar);
+  }
 }
 
 body {

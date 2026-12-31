@@ -10,22 +10,21 @@ import ThemeSwitch from './ThemeSwitch.astro';
 interface Props {
   years: number;
   sections: readonly Section[];
-  /** The homepage owns the h1; inner pages render the name as plain text. */
-  nameAsHeading?: boolean;
 }
 
-const { years, sections, nameAsHeading = true } = Astro.props;
+const { years, sections } = Astro.props;
 const careerStart = isoDate(SITE.careerStart);
-const NameTag = nameAsHeading ? 'h1' : 'p';
 ---
 
 <div class="sidebar">
   <div class="name-block">
-    <NameTag class="name">
+    {/* Never a heading: the sidebar is kept across in-page navigations, so each page brings
+        its own h1 in the main column. */}
+    <p class="name">
       Aref
       <br />
       Mozafari
-    </NameTag>
+    </p>
     <p class="name-fa" lang="fa" dir="rtl">
       <span class="visually-hidden">{SITE.nameFa}</span>
       <NameFa aria-hidden="true" />
@@ -200,12 +199,19 @@ const NameTag = nameAsHeading ? 'h1' : 'p';
     color: var(--color-gold-deep);
   }
 
+  /* A line as well as a colour, so the mark survives forced colours. */
+  .nav a[aria-current='true'] {
+    text-decoration: underline;
+    text-decoration-thickness: var(--underline-thickness);
+    text-underline-offset: var(--underline-offset-large);
+  }
+
   .contact {
     margin-top: auto;
     padding-top: var(--space-6);
     font-style: normal;
     font-size: var(--text-note);
-    line-height: var(--leading-body);
+    line-height: var(--leading-receipts);
   }
 
   .contact a {
@@ -217,12 +223,14 @@ const NameTag = nameAsHeading ? 'h1' : 'p';
     text-decoration-line: underline;
   }
 
-  /* Below the desktop breakpoint the compact header carries the portrait, the menu and
-     the contact links, so the column keeps only the name, the role and the status row. */
+  /* The buttons carry their own padding; pulling it back lines the first label up with the
+     column. */
   .scheme {
-    margin-top: var(--space-3);
+    margin: var(--space-3) 0 0 calc(var(--space-2) * -1);
   }
 
+  /* Below the desktop breakpoint the compact header carries the portrait, the menu and
+     the contact links, so the column keeps only the name, the role and the status row. */
   @media (max-width: 1023px) {
     .portrait,
     .nav,

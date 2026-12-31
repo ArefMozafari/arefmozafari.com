@@ -34,6 +34,7 @@ const posts = await getCollection('posts');
   description={SITE.description}
 >
   <Shell>
+    <h1 class="visually-hidden">{`${SITE.name}, ${SITE.title}`}</h1>
     <section id="work" aria-label="Work">
       <Lead />
       {worksWithContent.map(({ work, Content }, index) => (
