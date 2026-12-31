@@ -1,11 +1,8 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import PostCard from './PostCard.astro';
+import PostRow from './PostRow.astro';
 
-/**
- * The posts grid, newest first: two columns from tablet width, then as many columns of at
- * least the post column minimum as the main area fits.
- */
+/** The posts as a hairline index, newest first. */
 interface Props {
   posts: CollectionEntry<'posts'>[];
 }
@@ -16,31 +13,17 @@ const newestFirst = [...posts].sort(
 );
 ---
 
-<div class="posts">
+<ul class="posts">
   {newestFirst.map((post) => (
-    <PostCard post={post} />
+    <PostRow post={post} />
   ))}
-</div>
+</ul>
 
 <style>
   .posts {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--space-6) var(--space-5);
-    margin-top: var(--space-2);
-  }
-
-  @media (min-width: 768px) {
-    .posts {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
-
-  /* From here the main area holds two columns of the minimum, so the grid fills itself:
-     a third column from 1912px, a fourth from 2416px (sidebar, padding and gaps deducted). */
-  @media (min-width: 1440px) {
-    .posts {
-      grid-template-columns: repeat(auto-fill, minmax(var(--post-column-min), 1fr));
-    }
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-bottom: var(--hairline);
   }
 </style>

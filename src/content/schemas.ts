@@ -10,12 +10,18 @@ const receiptSchema = z.object({
   url: z.url(),
 });
 
-/** One of the three homepage blocks. The body of the entry is its description. */
+/** One homepage block. The body of the entry is its description. */
 export const workSchema = ({ image }: SchemaContext) =>
   z.object({
     name: z.string().min(1),
     order: z.number().int().positive(),
-    kicker: z.string().min(1),
+    /** The case-file rows beside the description: what it is, whose part, when, with what. */
+    facts: z.object({
+      what: z.string().min(1),
+      role: z.string().min(1),
+      years: z.string().min(1),
+      builtWith: z.string().min(1),
+    }),
     word: z.array(z.string().min(1)).min(1).max(2),
     artifact: z.object({
       kind: z.enum(['phone', 'desktop', 'poster', 'demo']),
@@ -61,7 +67,7 @@ export function parsePullRequest(reference: string): { fullName: string; number:
   return { fullName, number: Number(number) };
 }
 
-/** Earlier work listed under "Also shipped". A row without a url renders as plain text. */
+/** Work listed under "Also shipped". A row without a url renders as plain text. */
 export const alsoShippedSchema = z.object({
   id: z.string().min(1),
   order: z.number().int().positive(),

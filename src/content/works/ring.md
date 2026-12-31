@@ -1,7 +1,11 @@
 ---
 name: Ring
 order: 2
-kicker: Classifieds marketplace · Mobile Engineer, 2026–present
+facts:
+  what: Classifieds marketplace
+  role: Mobile Engineer, Ring
+  years: 2026–present
+  builtWith: Flutter, Sentry, PostHog
 word: [Ring]
 artifact:
   kind: poster

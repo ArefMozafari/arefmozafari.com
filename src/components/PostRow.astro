@@ -1,0 +1,115 @@
+---
+import { Image } from 'astro:assets';
+import type { z } from 'astro/zod';
+import { linkedinUrl, type postSchema } from '../content/schemas';
+import { isoDate } from '../lib/iso-date';
+
+type PostData = z.infer<ReturnType<typeof postSchema>>;
+
+/**
+ * One row of the posts index: a crop of the graphic, the hook line, the month, and a link to
+ * the LinkedIn original. The whole row opens the post, where the graphic is shown in full.
+ */
+interface Props {
+  post: { id: string; data: PostData };
+}
+
+const { post } = Astro.props;
+const monthFormat = new Intl.DateTimeFormat('en', { month: 'short', year: 'numeric' });
+const month = monthFormat.format(post.data.date);
+// Mirrors --post-thumb-width in tokens.css, which an attribute cannot read.
+const THUMB_WIDTH = 160;
+---
+
+<li class="post">
+  {/* Decorative here: the title beside it says the same, and the post page carries the alt. */}
+  <Image src={post.data.graphic} alt="" width={THUMB_WIDTH} densities={[1, 2, 3]} loading="lazy" />
+  <h3 class="title">
+    <a href={`/posts/${post.id}/`}>{post.data.title}</a>
+  </h3>
+  <p class="meta mono muted">
+    <time datetime={isoDate(post.data.date)}>{month}</time>
+    <a href={linkedinUrl(post.data.linkedinActivityId)} target="_blank" rel="noopener">
+      On LinkedIn ↗
+    </a>
+  </p>
+</li>
+
+<style>
+  .post {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--post-thumb-width) minmax(0, 1fr) auto;
+    gap: var(--space-5);
+    align-items: center;
+    padding: var(--space-3) 0;
+    border-top: var(--hairline);
+  }
+
+  .post img {
+    width: 100%;
+    height: var(--post-thumb-height);
+    object-fit: cover;
+    object-position: left top;
+    border-radius: var(--radius-strip);
+  }
+
+  .title {
+    max-width: var(--measure-lead);
+    font-size: var(--text-post-title);
+    font-weight: 500;
+    letter-spacing: var(--tracking-title);
+    line-height: var(--leading-title);
+  }
+
+  .title a {
+    text-decoration: none;
+  }
+
+  /* The link's hit area is the whole row; the LinkedIn link sits above it. */
+  .title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  /* The line only: the shorthand would reset the colour the global link rules set. */
+  .title a:hover {
+    text-decoration-line: underline;
+  }
+
+  .meta {
+    display: grid;
+    justify-items: end;
+    font-size: var(--text-label);
+  }
+
+  .meta a {
+    position: relative;
+    z-index: var(--layer-label);
+    padding: var(--space-1) 0;
+  }
+
+  @media (max-width: 767px) {
+    .post {
+      grid-template-columns: var(--post-thumb-width-phone) minmax(0, 1fr);
+      gap: var(--space-1) var(--space-3);
+      align-items: start;
+    }
+
+    .post img {
+      grid-row: span 2;
+      height: var(--post-thumb-width-phone);
+    }
+
+    .title {
+      font-size: var(--text-post-title-phone);
+    }
+
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+  }
+</style>

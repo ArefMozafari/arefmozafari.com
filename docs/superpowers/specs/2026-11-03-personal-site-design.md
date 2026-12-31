@@ -104,16 +104,25 @@ Phone (< 768px): the column collapses to a compact header (small square portrait
 text, menu), then the name large, role, status row, and the same sections stacked. A fixed bottom
 bar holds "Email me" and "Résumé". Tablet between the two: single column, no bottom bar.
 
+Since 2026-12-31 (audit) the same two buttons sit under the status row on desktop and tablet,
+because the desktop had the email only as small text at the foot of the column. The column has
+to fit the window: below 940px of height the nav folds to two columns, below 872px the
+photo moves beside the role line, and below 640px the column scrolls with the page. Those
+limits are in em, so larger browser text folds it sooner.
+
 ### Homepage sections, in order
 
-1. Lead: "Four things I shipped that you can open right now.", with the gold underline sign
-   on "open right now". (A sub-line that stated the receipts rule was removed on 2026-11-03 at
+1. Lead: "Three apps and a package I shipped. Check every one.", with the gold underline sign
+   on "Check every one". (Reworded on 2026-12-31: the first line promised that all four open
+   right now, and the Foxhole listing is gone.) (A sub-line that stated the receipts rule was removed on 2026-11-03 at
    the owner's request: the links make the point without a disclaimer.)
-2. Four case blocks. Each: a rounded 320px halftone block with a small gold kicker on a
-   charcoal strip, the product name as the big word (the block's `h3`, named nowhere else in
+2. Four case blocks. Each: a rounded 320px halftone block with the product name as the big word (the block's `h3`, named nowhere else in
    the block), one real artifact (a store card shown as a rounded poster, a phone or desktop
-   screenshot, or the live demo), then a caption row: number, two-sentence description, and
-   the receipts column of links. Order:
+   screenshot, or the live demo), then a caption row: two-sentence description, four
+   fact rows in the status row's style (What, Role, Years, Built with), and the receipts column
+   of links. (The gold kicker strip and the 01 to 04 numbers were removed on 2026-12-31: the
+   strip buried role and years and wrapped to five lines on phones, and the numbers carried no
+   order. The kickers quoted below are the record of what the facts replaced.) Order:
    - 01 CorePass. Kicker "Blockchain identity & wallet · live on both stores". Poster: the
      App Store card as published. Receipts: App Store, Google Play, corepass.net.
    - 02 Ring. Kicker "Classifieds marketplace · Mobile Engineer, 2026 –". Poster: the Cafe
@@ -129,7 +138,8 @@ bar holds "Email me" and "Résumé". Tablet between the two: single column, no b
      focused input and no label on the block; the caption carries one bold sentence: "The
      phone is the real widget compiled to web. Type in it." Receipts: pub.dev, GitHub,
      password_rules.
-3. "Also shipped" (label note "earlier work"): a hairline index of earlier work, plain text
+3. "Also shipped" (label note "nothing public to open", was "earlier work" until 2026-12-31,
+   when the dates showed two of the three are not earlier): a hairline index, plain text
    where there is nothing public to link (Ting & Heyo, Bfrest, Fediverse video app). No
    numbers, no filler word.
 4. "Open source": a compact two-column grid of small cards, each the repo name, one line on
@@ -137,10 +147,11 @@ bar holds "Email me" and "Résumé". Tablet between the two: single column, no b
    enough to carry weight). A row that names an upstream pull request carries its live state
    ("in review", "merged", "closed") fetched at build; the dart-lang/ai row is held back until
    its pull request merges (owner's decision 2026-11-05).
-5. "Posts": two-column grid of the posts that mattered, by reach or by concept: over a
+5. "Posts": a hairline index (a two-column grid of full graphics until 2026-12-31, when it
+   took more of the page than any work) of the posts that mattered, by reach or by concept: over a
    thousand impressions, or an own release (as of 2026-11-03: Ghost in the Droid, fpdart
-   Either, the 700% hashing story, the pr-evidence release and its follow-up). Each card: the
-   real graphic at its own aspect ratio, the hook line, the month, and a link labelled
+   Either, the 700% hashing story, the pr-evidence release and its follow-up). Each row: a
+   crop of the real graphic, shown whole on the post's page, the hook line, the month, and a link labelled
    "On LinkedIn ↗" to the original post (was "Original ↗" until the 2026-11-04 writing review). Source is a folder of markdown entries
    with the graphic beside each. Each post also gets its own URL on the site.
 6. Contact: "Let's talk." then email, LinkedIn, GitHub, résumé PDF as large underlined links.
@@ -222,7 +233,8 @@ reduced-motion turns off. The page scripts run on every page load event and are 
 - Hosting: Cloudflare Pages, connected to the GitHub repo `ArefMozafari/arefmozafari.com`,
   building on push to `main`, custom domain `arefmozafari.com` (nameservers are already on
   Cloudflare; mail stays on iCloud, do not touch MX). Preview deploys per branch.
-- SEO: one `h1`, per-page title and description, Open Graph and Twitter card image (the
+- SEO: one `h1` per page, in the main column and never in the sidebar, which is kept across
+  in-page navigations (on the homepage it is visually hidden), per-page title and description, Open Graph and Twitter card image (the
   generated 1200×630 site card on the home page, the post's own graphic with `og:type`
   article on posts), JSON-LD graph with a `Person` (portrait, Persian `alternateName`,
   sameAs to LinkedIn, GitHub and pub.dev), a `WebSite`, and a `BlogPosting` by that person on
@@ -241,7 +253,8 @@ reduced-motion turns off. The page scripts run on every page load event and are 
 - Accessibility: semantic landmarks, visible focus, 4.5:1 contrast on cream (muted ink
   `#5A5244` passes; deep gold `#8A6F3C` on cream is for links with underline and for marks,
   never for text on its own, the pressed scheme label included),
-  reduced-motion honoured, Persian element marked `lang="fa" dir="rtl"`.
+  reduced-motion honoured, reading sizes in rem, controls at least 44px high on phones, a
+  focused link never under the fixed bar, Persian element marked `lang="fa" dir="rtl"`.
 - Repository conventions follow the owner's global working agreement: feature branches
   from `main`, small bisectable commits, no AI attribution, tests first for logic (years
   computation, post loader, data fetch degradation), one combined verify command in

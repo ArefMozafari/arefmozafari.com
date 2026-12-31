@@ -8,7 +8,12 @@ const imageStub = () => z.any();
 const validWork = {
   name: 'CorePass',
   order: 1,
-  kicker: 'Blockchain identity & wallet',
+  facts: {
+    what: 'Blockchain identity & wallet',
+    role: 'Senior Flutter Engineer',
+    years: '2022–2026',
+    builtWith: 'Flutter, Rust',
+  },
   word: ['CorePass'],
   artifact: { kind: 'phone', image: 'corepass.png', alt: 'CorePass on an iPhone' },
   receipts: [{ label: 'App Store ↗', url: 'https://apps.apple.com/app/corepass-id/id1644928641' }],
@@ -27,6 +32,12 @@ describe('workSchema', () => {
 
   it('should reject a work with no receipts', () => {
     expect(() => schema.parse({ ...validWork, receipts: [] })).toThrow();
+  });
+
+  it('should reject a work that leaves out one of its facts', () => {
+    const { role: _role, ...facts } = validWork.facts;
+
+    expect(() => schema.parse({ ...validWork, facts })).toThrow();
   });
 
   it('should reject a receipt whose url is not absolute', () => {

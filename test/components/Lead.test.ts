@@ -11,11 +11,11 @@ describe('Lead', () => {
       .trim();
 
     expect(html).toMatch(/<h2\b/);
-    expect(text).toBe('Four things I shipped that you can open right now.');
+    expect(text).toBe('Three apps and a package I shipped. Check every one.');
   });
 
   it('should carry the gold underline sign on one phrase', async () => {
-    expect(await render(Lead)).toMatch(/<u class="sign-underline"[^>]*>open right now<\/u>/);
+    expect(await render(Lead)).toMatch(/<u class="sign-underline"[^>]*>Check every one<\/u>/);
   });
 
   it('should not carry the receipts disclaimer', async () => {

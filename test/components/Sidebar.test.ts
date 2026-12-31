@@ -41,7 +41,14 @@ describe('Sidebar', () => {
     const html = await render(Sidebar, { years: 8, sections });
     const text = html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ');
 
-    expect(text).toContain('GitHub · LinkedIn · Résumé');
+    expect(text).toContain('GitHub · LinkedIn');
+  });
+
+  it('should offer the email and the résumé as buttons', async () => {
+    const html = await render(Sidebar, { years: 8, sections });
+
+    expect(html).toMatch(/<a[^>]*href="mailto:me@arefmozafari\.com"[^>]*>\s*Email me/);
+    expect(html).toMatch(/<a[^>]*href="\/[^"]*\.pdf"[^>]*>\s*Résumé/);
   });
 
   it('should render the name as text, since the kept sidebar cannot own a page heading', async () => {

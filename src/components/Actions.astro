@@ -1,0 +1,43 @@
+---
+import { SITE } from '../site';
+
+/** The two things a visitor came to do: write, or take the résumé. */
+---
+
+<div class="actions">
+  <a class="primary" href={`mailto:${SITE.email}`}>
+    Email me
+  </a>
+  <a href={SITE.resumePath}>Résumé</a>
+</div>
+
+<style>
+  .actions {
+    display: flex;
+    gap: var(--space-2);
+  }
+
+  /* Both buttons carry the same rule, so they are the same height and their labels sit on the
+     same centre line; the filled one draws its rule in its own colour. */
+  .actions a {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--target-min);
+    border: var(--rule-strong);
+    border-radius: var(--radius-card);
+    text-decoration: none;
+    font-weight: 800;
+    font-size: var(--text-small);
+  }
+
+  .actions .primary {
+    background: var(--color-ink);
+    color: var(--color-canvas);
+  }
+
+  .actions a:hover {
+    text-decoration-line: underline;
+  }
+</style>
